@@ -39,8 +39,8 @@ include(":server")
 // Android Studio und die CI setzen ANDROID_HOME bzw. legen local.properties an
 // und bekommen dadurch den vollstaendigen Build inklusive App.
 val androidSdkVerfuegbar =
-    System.getenv("ANDROID_HOME") != null ||
-        System.getenv("ANDROID_SDK_ROOT") != null ||
+    !System.getenv("ANDROID_HOME").isNullOrBlank() ||
+        !System.getenv("ANDROID_SDK_ROOT").isNullOrBlank() ||
         file("local.properties").exists()
 
 if (androidSdkVerfuegbar) {

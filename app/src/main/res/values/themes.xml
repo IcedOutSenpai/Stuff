@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Basis-Theme ohne ActionBar: Die gesamte Oberflaeche entsteht in Compose,
+      eine native Titelleiste wuerde nur Platz kosten.
+    -->
+    <style name="Theme.Aetherbruch" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">#0B0A12</item>
+        <item name="android:navigationBarColor">#0B0A12</item>
+        <item name="android:windowBackground">#0B0A12</item>
+    </style>
+</resources>
