@@ -231,6 +231,19 @@ class Duell(
         }
     }
 
+    /**
+     * Ein Spieler gibt auf.
+     *
+     * Eigener Einstiegspunkt statt eines oeffentlichen [beende]: So kann von
+     * aussen nur genau dieser eine Ausgang erzwungen werden, nicht ein
+     * beliebiges Ergebnis. Der Online-Server braucht das bei Aufgabe und bei
+     * endgueltigem Verbindungsabbruch.
+     */
+    fun aufgeben(seite: Spielerseite) {
+        if (istBeendet) return
+        beende(Duellergebnis.Sieg(seite.gegner, "${zustand(seite).name} hat aufgegeben"))
+    }
+
     internal fun beende(neuesErgebnis: Duellergebnis) {
         if (ergebnis != null) return
         ergebnis = neuesErgebnis

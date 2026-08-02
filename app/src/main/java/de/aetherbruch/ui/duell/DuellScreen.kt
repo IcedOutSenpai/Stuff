@@ -24,7 +24,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -86,7 +88,7 @@ fun DuellScreen(
     val sicht = steuerung.sicht ?: return
     val balance = Balance.STANDARD
 
-    var detailkarte by remember { androidx.compose.runtime.mutableStateOf<Karte?>(null) }
+    var detailkarte by remember { mutableStateOf<Karte?>(null) }
 
     Box(Modifier.fillMaxSize().background(Farben.Tiefschwarz)) {
         Column(Modifier.fillMaxSize()) {
