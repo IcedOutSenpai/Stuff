@@ -11,7 +11,6 @@ import de.aetherbruch.engine.Aktionsergebnis
 import de.aetherbruch.engine.Duell
 import de.aetherbruch.engine.Duellergebnis
 import de.aetherbruch.engine.Duellsicht
-import de.aetherbruch.engine.Ereignis
 import de.aetherbruch.engine.legaleAktionen
 import de.aetherbruch.engine.sichtFuer
 import de.aetherbruch.karten.Katalog
@@ -27,8 +26,8 @@ import kotlinx.coroutines.launch
  *
  * Die Engine bleibt die einzige Regelinstanz -- diese Klasse haelt keinen
  * eigenen Spielzustand, sondern nur, was die Oberflaeche zusaetzlich braucht:
- * welche Karte gerade ausgewaehlt ist, welche Meldung angezeigt wird und ob
- * die KI gerade denkt.
+ * die aktuelle Sicht, eine Fehlermeldung und ob die KI gerade zieht. Die
+ * Auswahl des Spielers liegt in [Brettauswahl], weil sie kein Spielzustand ist.
  */
 class Duellsteuerung : ViewModel() {
 
@@ -48,25 +47,7 @@ class Duellsteuerung : ViewModel() {
     var kiDenkt by mutableStateOf(false)
         private set
 
-    /** Ausgewaehlte Handkarte oder ausgewaehltes Feldmonster. */
-    var ausgewaehlteHandkarte by mutableStateOf<Int?>(null)
-    var ausgewaehlterAngreifer by mutableStateOf<Int?>(null)
-
-    /** Wartet auf die Wahl von Opfern bzw. eines Zieles. */
-    var opferauswahl by mutableStateOf<Opferauswahl?>(null)
-    var zielauswahlFuer by mutableStateOf<Int?>(null)
-
-    var letzteEreignisse by mutableStateOf<List<Ereignis>>(emptyList())
-        private set
-
     val eigeneSeite: Spielerseite = Spielerseite.UNTEN
-
-    data class Opferauswahl(
-        val handExemplarId: Int,
-        val benoetigteStufensumme: Int,
-        val gewaehlt: List<Int> = emptyList(),
-        val gewaehlteSumme: Int = 0,
-    )
 
     fun starten(
         eigenesDeck: Deckliste,
@@ -93,18 +74,15 @@ class Duellsteuerung : ViewModel() {
     private fun aktualisieren() {
         val aktuell = duell ?: return
         sicht = aktuell.sichtFuer(eigeneSeite)
-        letzteEreignisse = aktuell.protokoll.takeLast(6)
         version++
     }
 
-    /** Ergebnis aus Sicht des Spielers: true = gewonnen, null = noch offen. */
+    /** Ergebnis aus Sicht des Spielers: true = gewonnen, null = unentschieden oder offen. */
     fun ergebnisFuerSpieler(): Boolean? = when (val ergebnis = duell?.ergebnis) {
         is Duellergebnis.Sieg -> ergebnis.sieger == eigeneSeite
         is Duellergebnis.Unentschieden -> null
         null -> null
     }
-
-    val istBeendet: Boolean get() = duell?.istBeendet == true
 
     fun legaleAktionen(): List<Aktion> = duell?.legaleAktionen(eigeneSeite) ?: emptyList()
 
@@ -119,18 +97,10 @@ class Duellsteuerung : ViewModel() {
             }
             is Aktionsergebnis.Angenommen -> {
                 meldung = null
-                auswahlZuruecksetzen()
                 aktualisieren()
                 kiAmZug()
             }
         }
-    }
-
-    fun auswahlZuruecksetzen() {
-        ausgewaehlteHandkarte = null
-        ausgewaehlterAngreifer = null
-        opferauswahl = null
-        zielauswahlFuer = null
     }
 
     fun meldungSchliessen() {
@@ -174,41 +144,5 @@ class Duellsteuerung : ViewModel() {
             kiDenkt = false
             aktualisieren()
         }
-    }
-
-    /** Antwort auf eine eigene Fallenentscheidung. */
-    fun falleAktivieren(exemplarId: Int) = ausfuehren(Aktion.FalleAktivieren(exemplarId))
-
-    fun fallenPassen() = ausfuehren(Aktion.FallenPassen)
-
-    /** Beginnt die Opferauswahl fuer eine Opferbeschwoerung. */
-    fun opferauswahlBeginnen(handExemplarId: Int, benoetigteStufensumme: Int) {
-        opferauswahl = Opferauswahl(handExemplarId, benoetigteStufensumme)
-    }
-
-    fun opferUmschalten(exemplarId: Int, stufe: Int) {
-        val aktuell = opferauswahl ?: return
-        opferauswahl = if (exemplarId in aktuell.gewaehlt) {
-            aktuell.copy(
-                gewaehlt = aktuell.gewaehlt - exemplarId,
-                gewaehlteSumme = aktuell.gewaehlteSumme - stufe,
-            )
-        } else {
-            aktuell.copy(
-                gewaehlt = aktuell.gewaehlt + exemplarId,
-                gewaehlteSumme = aktuell.gewaehlteSumme + stufe,
-            )
-        }
-    }
-
-    fun opferbeschwoerungAusfuehren(position: de.aetherbruch.model.Kampfposition) {
-        val aktuell = opferauswahl ?: return
-        ausfuehren(
-            Aktion.MonsterBeschwoeren(
-                handExemplarId = aktuell.handExemplarId,
-                position = position,
-                opferIds = aktuell.gewaehlt,
-            ),
-        )
     }
 }
