@@ -76,7 +76,7 @@ internal val ASCHEFESTE_KARTEN: List<Karte> = listOf(
         seltenheit = Seltenheit.SELTEN,
         kosten = 3,
         stufe = 3,
-        angriff = 1600,
+        angriff = 1400,
         verteidigung = 700,
         archetyp = Archetyp.BESTIE,
         schluesselwoerter = listOf(Schluesselwort.ANSTURM),
@@ -90,7 +90,7 @@ internal val ASCHEFESTE_KARTEN: List<Karte> = listOf(
         seltenheit = Seltenheit.GEWOEHNLICH,
         kosten = 4,
         stufe = 3,
-        angriff = 1900,
+        angriff = 1700,
         verteidigung = 1000,
         archetyp = Archetyp.BESTIE,
         schluesselwoerter = listOf(Schluesselwort.DURCHBRUCH),
@@ -113,7 +113,7 @@ internal val ASCHEFESTE_KARTEN: List<Karte> = listOf(
     Karte.Monster(
         id = "a_ascheatem",
         name = "Ascheatem, Drache der Sieben Feuer",
-        text = "Titan. Wenn Ascheatem beschworen wird: Fuege dem Gegner 800 Schaden zu.",
+        text = "Titan. Wenn Ascheatem beschworen wird: Fuege dem Gegner 600 Schaden zu.",
         fraktion = Fraktion.ASCHEFESTE,
         seltenheit = Seltenheit.MYTHISCH,
         kosten = 8,
@@ -122,7 +122,7 @@ internal val ASCHEFESTE_KARTEN: List<Karte> = listOf(
         verteidigung = 2200,
         archetyp = Archetyp.DRACHE,
         ausloeser = Ausloeser.BeiBeschwoerung,
-        effekt = Effekt.Schaden(800),
+        effekt = Effekt.Schaden(600),
     ),
 
     Karte.Monster(
@@ -183,27 +183,27 @@ internal val ASCHEFESTE_KARTEN: List<Karte> = listOf(
     Karte.Zauber(
         id = "a_kriegstrommeln",
         name = "Kriegstrommeln der Feste",
-        text = "Dauerzauber: Deine Aschefeste-Monster erhalten +300 ANG.",
+        text = "Dauerzauber: Deine Aschefeste-Monster erhalten +200 ANG.",
         fraktion = Fraktion.ASCHEFESTE,
         seltenheit = Seltenheit.SELTEN,
         kosten = 3,
         zauberart = Zauberart.DAUER,
         dauerwirkungen = listOf(
-            Dauerwirkung.EigeneMonsterStaerken(angriff = 300, nurFraktion = Fraktion.ASCHEFESTE),
+            Dauerwirkung.EigeneMonsterStaerken(angriff = 200, nurFraktion = Fraktion.ASCHEFESTE),
         ),
     ),
 
     Karte.Feldzauber(
         id = "a_bastionen",
         name = "Die Brennenden Bastionen",
-        text = "Deine Aschefeste-Monster erhalten +300 ANG. Zu Beginn deines Zuges: " +
-            "Fuege dem Gegner 200 Schaden zu.",
+        text = "Deine Aschefeste-Monster erhalten +200 ANG. Zu Beginn deines Zuges: " +
+            "Fuege dem Gegner 150 Schaden zu.",
         fraktion = Fraktion.ASCHEFESTE,
         seltenheit = Seltenheit.SELTEN,
         kosten = 3,
         dauerwirkungen = listOf(
-            Dauerwirkung.EigeneMonsterStaerken(angriff = 300, nurFraktion = Fraktion.ASCHEFESTE),
-            Dauerwirkung.ZuZugbeginn(Effekt.Schaden(200)),
+            Dauerwirkung.EigeneMonsterStaerken(angriff = 200, nurFraktion = Fraktion.ASCHEFESTE),
+            Dauerwirkung.ZuZugbeginn(Effekt.Schaden(150)),
         ),
     ),
 

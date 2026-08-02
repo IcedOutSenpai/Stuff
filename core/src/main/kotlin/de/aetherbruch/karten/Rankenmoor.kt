@@ -52,7 +52,7 @@ internal val RANKENMOOR_KARTEN: List<Karte> = listOf(
         seltenheit = Seltenheit.GEWOEHNLICH,
         kosten = 2,
         stufe = 2,
-        angriff = 1100,
+        angriff = 1300,
         verteidigung = 1100,
         archetyp = Archetyp.BESTIE,
     ),
@@ -79,8 +79,8 @@ internal val RANKENMOOR_KARTEN: List<Karte> = listOf(
         seltenheit = Seltenheit.SELTEN,
         kosten = 3,
         stufe = 3,
-        angriff = 1400,
-        verteidigung = 1300,
+        angriff = 1500,
+        verteidigung = 1400,
         archetyp = Archetyp.HUMANOID,
         schluesselwoerter = listOf(Schluesselwort.WENDEEFFEKT),
         ausloeser = Ausloeser.BeimAufdecken,
@@ -172,23 +172,24 @@ internal val RANKENMOOR_KARTEN: List<Karte> = listOf(
     Karte.Zauber(
         id = "r_moorbalsam",
         name = "Moorbalsam",
-        text = "Heile dich um 1200 Lebenspunkte.",
+        text = "Heile dich um 1500 Lebenspunkte.",
         fraktion = Fraktion.RANKENMOOR,
         seltenheit = Seltenheit.GEWOEHNLICH,
         kosten = 2,
-        effekt = Effekt.Heilung(1200),
+        effekt = Effekt.Heilung(1500),
     ),
 
     Karte.Zauber(
         id = "r_dornenkleid",
         name = "Dornenkleid",
-        text = "Dauerzauber: Deine Monster erhalten +600 VER.",
+        text = "Dauerzauber: Deine Monster erhalten +300 ANG und +400 VER. " +
+            "Aus einem Wall wird so eine Front.",
         fraktion = Fraktion.RANKENMOOR,
         seltenheit = Seltenheit.SELTEN,
         kosten = 3,
         zauberart = Zauberart.DAUER,
         dauerwirkungen = listOf(
-            Dauerwirkung.EigeneMonsterStaerken(verteidigung = 600),
+            Dauerwirkung.EigeneMonsterStaerken(angriff = 300, verteidigung = 400),
         ),
     ),
 
@@ -196,7 +197,7 @@ internal val RANKENMOOR_KARTEN: List<Karte> = listOf(
         id = "r_ewiges_moor",
         name = "Das Ewig Wuchernde Moor",
         text = "Deine Rankenmoor-Monster erhalten +200 ANG und +300 VER. " +
-            "Zu Beginn deines Zuges: Heile dich um 300 Lebenspunkte.",
+            "Zu Beginn deines Zuges: Heile dich um 400 Lebenspunkte.",
         fraktion = Fraktion.RANKENMOOR,
         seltenheit = Seltenheit.SELTEN,
         kosten = 3,
@@ -206,7 +207,7 @@ internal val RANKENMOOR_KARTEN: List<Karte> = listOf(
                 verteidigung = 300,
                 nurFraktion = Fraktion.RANKENMOOR,
             ),
-            Dauerwirkung.ZuZugbeginn(Effekt.Heilung(300)),
+            Dauerwirkung.ZuZugbeginn(Effekt.Heilung(400)),
         ),
     ),
 
